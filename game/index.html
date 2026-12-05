@@ -44,12 +44,14 @@
         <svg id="scaleSvg" viewBox="0 0 560 360" role="img" aria-label="A brass balance scale: your word on the left pan, the counterweight on the right">
           <defs>
             <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#e9c766"/><stop offset="0.55" stop-color="#c39a35"/><stop offset="1" stop-color="#97742a"/>
+              <stop offset="0" stop-color="#f6dd8f"/><stop offset="0.35" stop-color="#e3bd52"/><stop offset="0.7" stop-color="#c39a35"/><stop offset="1" stop-color="#8f6d24"/>
             </linearGradient>
             <linearGradient id="panGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f2d98c"/><stop offset="1" stop-color="#a37c2b"/>
+              <stop offset="0" stop-color="#f8e3a0"/><stop offset="0.55" stop-color="#ddb355"/><stop offset="1" stop-color="#97742a"/>
             </linearGradient>
           </defs>
+          <!-- ground shadow -->
+          <ellipse cx="280" cy="336" rx="120" ry="10" fill="rgba(90,68,20,0.16)"/>
           <!-- stand -->
           <path d="M236 330 L324 330 L306 306 L254 306 Z" fill="url(#brass)"/>
           <rect x="272" y="150" width="16" height="160" rx="6" fill="url(#brass)"/>
@@ -86,8 +88,9 @@
         <path id="gaugeZone" d="" fill="none" stroke="#3f9d63" stroke-width="16" stroke-linecap="round"/>
         <g id="gaugeTicks"></g>
         <g id="needle">
-          <line x1="280" y1="108" x2="280" y2="34" stroke="#22303c" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="280" cy="108" r="8" fill="#22303c"/>
+          <line x1="280" y1="108" x2="280" y2="32" stroke="#1f2c38" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="280" cy="108" r="9.5" fill="#1f2c38"/>
+          <circle cx="280" cy="108" r="4" fill="#efcf74"/>
         </g>
         <text x="66" y="124" class="gauge-label" text-anchor="middle">too light</text>
         <text x="280" y="20" class="gauge-label strong" text-anchor="middle">BALANCED</text>
@@ -142,6 +145,7 @@
 
   <div class="overlay hidden" id="endOverlay">
     <div class="overlay-card">
+      <div class="confetti-layer" id="endConfetti"></div>
       <h2 id="endTitle">Master of Balance</h2>
       <div class="grade" id="endGrade">S</div>
       <p class="pitch" id="endPitch"></p>
