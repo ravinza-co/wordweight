@@ -21,7 +21,7 @@ const ui = {
   timerFill: el('timerFill'), timerNum: el('timerNum'), timerBox: document.querySelector('.timer'),
   tray: el('wordTray'), wordKg: el('wordKg'), wordWeight: document.querySelector('.word-weight'),
   message: el('message'), rack: el('rack'), dots: el('roundDots'),
-  banner: el('banner'), floatScore: el('floatScore'),
+  banner: el('banner'), floatScore: el('floatScore'), scaleWrap: el('scaleWrap'),
   weighBtn: el('weighBtn'), swapBtn: el('swapBtn'), swapLeft: el('swapLeft'),
   status: el('status'),
 };
@@ -289,6 +289,42 @@ export function tickTimer(dt) {
   renderTimer();
 }
 
+/** Deterministic confetti framing the end card — top strip, side gutters, bottom
+ *  strip — so it never covers the title, stats, or buttons. */
+export function sprinkleConfetti() {
+  const layer = el('endConfetti');
+  if (!layer) return;
+  layer.replaceChildren();
+  const palette = ['#efcf74', '#c08f2e', '#3f9d63', '#1d8479', '#c0452f', '#e8bda9'];
+  for (let i = 0; i < 46; i++) {
+    const p = document.createElement('span');
+    p.className = 'confetti-piece';
+    const w = 5 + (i % 3) * 2;
+    p.style.width = `${w}px`;
+    p.style.height = `${w * (i % 4 === 0 ? 0.5 : 1.4)}px`;
+    p.style.background = palette[i % palette.length];
+    if (i % 5 === 2) p.style.borderRadius = '50%';
+    const fx = Math.abs(Math.sin(i * 12.9898));   // 0..1 scatter
+    const fy = Math.abs(Math.cos(i * 7.233));
+    const zone = i % 4;
+    if (zone === 0) {          // top strip
+      p.style.left = `${(2 + fx * 94).toFixed(1)}%`;
+      p.style.top = `${(1 + fy * 9).toFixed(1)}%`;
+    } else if (zone === 1) {   // left gutter
+      p.style.left = `${(0.5 + fx * 4.5).toFixed(1)}%`;
+      p.style.top = `${(12 + fy * 76).toFixed(1)}%`;
+    } else if (zone === 2) {   // right gutter
+      p.style.left = `${(95 + fx * 4).toFixed(1)}%`;
+      p.style.top = `${(12 + fy * 76).toFixed(1)}%`;
+    } else {                   // bottom strip
+      p.style.left = `${(2 + fx * 94).toFixed(1)}%`;
+      p.style.top = `${(92 + fy * 6).toFixed(1)}%`;
+    }
+    p.style.transform = `rotate(${(i * 47) % 180}deg)`;
+    layer.appendChild(p);
+  }
+}
+
 function endRun() {
   state.screen = 'end';
   if (state.score > state.best) {
@@ -307,6 +343,7 @@ function endRun() {
     [state.score, 'Score'], [`${state.balanced}/${ROUNDS}`, 'Balanced'],
     [state.perfects, 'Perfect'], [`×${state.bestStreak}`, 'Best streak'],
   ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  if (won) sprinkleConfetti();
   el('endOverlay').classList.remove('hidden');
   announce(won ? `Run complete. Score ${state.score}, grade ${grade}.` : `Game over. Score ${state.score}.`);
 }
@@ -371,6 +408,9 @@ export function renderWord() {
   ui.wordKg.textContent = kg;
   ui.wordWeight.classList.toggle('perfect', word.length > 0 && diff === 0);
   ui.wordWeight.classList.toggle('in-zone', word.length > 0 && diff !== 0 && Math.abs(diff) <= state.half);
+  // The stage glows gold on an exact balance, soft green inside the zone.
+  ui.scaleWrap.classList.toggle('glow-perfect', word.length > 0 && diff === 0);
+  ui.scaleWrap.classList.toggle('glow-zone', word.length > 0 && diff !== 0 && Math.abs(diff) <= state.half);
   scale.drawPanTiles([...word]);
 }
 

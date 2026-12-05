@@ -2,7 +2,7 @@
 // mid-game state through the game's own state and renderers, then freezes the
 // springs and timer so the same seed always gives the same frame.
 
-import { state, renderAll, setMessage, showBanner, showFloatScore } from './game.js';
+import { state, renderAll, setMessage, showBanner, showFloatScore, sprinkleConfetti } from './game.js';
 import { WEIGHTS } from './words.js';
 import * as scale from './scale.js';
 
@@ -118,6 +118,7 @@ function win(seed) {
   document.getElementById('endStats').innerHTML = [
     ['2340', 'Score'], ['8/10', 'Balanced'], ['4', 'Perfect'], ['×5', 'Best streak'],
   ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  sprinkleConfetti();
   document.getElementById('endOverlay').classList.remove('hidden');
 }
 
